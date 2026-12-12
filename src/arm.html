@@ -1,0 +1,55 @@
+<div class="robot">
+  <svg viewBox="0 0 650 490" role="img" aria-label="A robot stacks an upright cup, then lifts a fallen cup by the rim, turns it upright and adds it to the stack.">
+    <defs>
+      <g id="cup">
+        <path fill="#fa444c" d="M-35 0H35L25 75Q0 85 -25 75Z"/>
+        <path fill="#d82639" d="M14 1H35L25 75Q16 79 7 79Z"/>
+        <path d="M-31 17Q0 24 31 17" fill="none" stroke="#ce2737" stroke-width="2"/>
+        <ellipse rx="35" ry="6" fill="#981f31" stroke="#fff4ef" stroke-width="4"/>
+      </g>
+      <g id="front">
+        <path fill="#fa444c" d="M-35 0Q0 12 35 0L25 75Q0 85 -25 75Z"/>
+        <path fill="#d82639" d="M14 5Q28 4 35 0L25 75Q16 79 7 79Z"/>
+        <path d="M-31 17Q0 24 31 17" fill="none" stroke="#ce2737" stroke-width="2"/>
+        <path d="M-35 0A35 6 0 0 0 35 0" fill="none" stroke="#fff4ef" stroke-width="4"/>
+      </g>
+      <g id="hinge">
+        <circle r="41" fill="#e8f1f8" stroke="#122841" stroke-width="4"/>
+        <circle r="28" fill="#94c6e5" stroke="#648caa" stroke-width="2"/>
+        <circle r="10" fill="#23415e"/>
+      </g>
+    </defs>
+    <path stroke="#64819d" stroke-width="2" d="M33 424H617"/>
+    <g fill="#081524">
+      <ellipse cx="100" cy="425" rx="53" ry="6"/>
+      <ellipse id="standing-shadow" cx="237" cy="425" rx="48" ry="6"/>
+      <ellipse id="fallen-shadow" cx="368" cy="425" rx="63" ry="6"/>
+    </g>
+    <path fill="#b7cada" d="M482 414L498 337H572L588 414Z"/>
+    <rect x="470" y="403" width="130" height="20" rx="6" fill="#e3edf5"/>
+    <rect x="487" y="388" width="96" height="9" fill="#365573"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path id="arm-edge" stroke="#122841" stroke-width="50" d="M535 338L412 102L271 167"/>
+      <path id="arm-body" stroke="#c4d6e4" stroke-width="42" d="M535 338L412 102L271 167"/>
+      <path id="arm-face" stroke="#eef5fa" stroke-width="29" d="M535 338L412 102L271 167"/>
+    </g>
+    <use href="#hinge" transform="translate(535 338) scale(1.15)"/>
+    <use id="elbow" href="#hinge" transform="translate(412 102)"/>
+    <g id="tool" transform="translate(271 167)">
+      <rect x="-15" width="30" height="53" rx="6" fill="#b7cada"/>
+      <rect x="-23" y="41" width="46" height="28" rx="5" fill="#42617f"/>
+      <path stroke="#9bd6f9" stroke-width="4" d="M-8 53H8"/>
+      <use href="#hinge" transform="scale(.72)"/>
+      <path id="inside" d="M-14 68V104" stroke="#dbe8f2" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <use href="#cup" transform="translate(100 344)"/>
+    <use id="standing" href="#cup" transform="translate(237 344)"/>
+    <use id="fallen" href="#cup" transform="translate(327 388) rotate(-82)"/>
+    <use id="middle-lip" href="#front" transform="translate(100 330)" opacity="0"/>
+    <use href="#front" transform="translate(100 344)"/>
+    <path id="outside" transform="translate(271 167)" d="M14 68V104" stroke="#dbe8f2" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <button class="motion" aria-label="Pause animation">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>
+  </button>
+</div>

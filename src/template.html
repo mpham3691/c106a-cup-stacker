@@ -7,6 +7,7 @@
   <meta name="description" content="Autonomous cup stacking with depth perception and motion planning. Group 25, Fall 2026.">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <script src="motion.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -31,7 +32,7 @@
         </div>
         <div class="meta">Fall 2026 <i></i> Group 25</div>
       </div>
-      <img class="robot" src="arm.svg" alt="Illustration of a robot arm nesting red cups">
+      {{animation}}
     </div>
   </div>
   <section class="wrap grid scope">
@@ -74,7 +75,7 @@
   </section>
   <section class="wrap" id="Team">
     <div class="tag">Group 25</div><h2>Project team</h2>
-    <h3>{{team}}</h3>{{p Contributions,Acknowledgments}}
+    <div class="profiles">{{team}}</div>{{p Contributions,Acknowledgments}}
   </section>
 </main>
 <footer>

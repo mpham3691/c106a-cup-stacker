@@ -29,7 +29,16 @@ const p = (...keys) => keys.map(k => {
 }).join('\n')
 const blocks = {
   nav: nav.map(k => '<a href="#'+k+'">'+k+'</a>').join('\n'),
-  team: escape(fields.Team),
+  animation: read('src/arm.html'),
+  team: fields.Members.map(({name,photo,bio}) => {
+    const initials = name.split(/\s+/).map(part => part[0]).join('')
+    if (photo) assert(/^[\w.-]+$/.test(photo) && existsSync('public/'+photo), 'Check photo for '+name)
+    const portrait = photo
+      ? '<img loading="lazy" alt="" src="'+escape(photo)+'">'
+      : '<div class="initials" aria-label="Profile photo placeholder">'+escape(initials)+'</div>'
+    return '<article>'+portrait+'<h3>'+escape(name)+'</h3><p>'+
+      escape(bio || 'Add a short bio and project role.')+'</p></article>'
+  }).join('\n'),
   cta: videos.length ? read('public/Play.svg')+'View demos' : read('public/Images.svg')+'View trials',
   tabs: tabs.map(([title],i) => '<button aria-controls="design-'+i+'">'+title+'</button>').join('\n'),
   panels: tabs.map(([title,image,keys],i) =>

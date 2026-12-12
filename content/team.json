@@ -1,5 +1,26 @@
 {
-  "Team": "Pranav Amarnath, Kianna Cheng, Minh Pham, Sanjay Thornton",
+  "Members": [
+    {
+      "name": "Pranav Amarnath",
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "name": "Kianna Cheng",
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "name": "Minh Pham",
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "name": "Sanjay Thornton",
+      "photo": "",
+      "bio": ""
+    }
+  ],
   "Contributions": "",
   "Acknowledgments": ""
 }

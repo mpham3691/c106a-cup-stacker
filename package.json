@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --check src/site.js && node build.mjs"
+    "test": "node --check public/motion.js && node --check src/site.js && node build.mjs"
   },
   "engines": {"node": ">=20"}
 }
