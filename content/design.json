@@ -1,0 +1,7 @@
+{
+  "Architecture": "The RealSense camera streams a point cloud. Our perception node uses the camera transform to express each cup’s rim center and axis in the robot base frame. It publishes the poses on /cups. The stack task converts these into wrist targets, requests trajectories from MoveIt, and commands the arm and gripper.",
+  "Perception": "We build a height map from the point cloud. A tall, round cluster suggests an upright cup. A low, elongated cluster suggests a toppled cup, which we check for red pixels in HSV color space.",
+  "Orientation": "For a toppled cup, we center the points and compute their covariance. The eigenvector with the largest eigenvalue gives the long axis. Either direction along that axis is possible, so we compare widths along its length. The wider end is the mouth.",
+  "Grasp": "One gripper finger goes inside the cup and the other stays outside. We evaluate 16 positions around an upright rim and two for a toppled cup. We score each by its clearance from nearby cups and its distance from the robot base.",
+  "Scoring": "Score = min(clearance, 6 cm) − 0.1 × reach. Capping the clearance benefit keeps extra space beyond 6 cm from outweighing a shorter reach."
+}

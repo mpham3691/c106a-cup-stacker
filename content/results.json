@@ -1,0 +1,10 @@
+{
+  "Testing": "We ran four trials in each of four starting configurations. The six-upright layout tested a crowded workspace, while the mixed layouts also required reorientation.",
+  "Protocol": "",
+  "Interpretation": "The robot completed 11 of 16 runs (68.75%). The lowest result came from the two-upright, two-toppled layout. With four runs per layout, a single outcome changes the measured rate by 25 percentage points.",
+  "Limitations": "These results measure entire runs. Comparing them with our original orientation-specific targets would require individual cup attempts and successes, broken down by starting pose.",
+  "Detection": "An upright cup could appear toppled in the point cloud. We added a red-color check for toppled candidates and placed cups farther from the stack zone. Missed detections remained a separate issue.",
+  "Reorientation": "Planning a continuous motion to right a cup and carry it to the stack proved difficult. In right-in-place mode, the arm picks up the cup, rotates it upright, sets it down, then grasps it again for stacking.",
+  "Collisions": "The arm could hit other cups during transport. Choosing nearby cups first shortens the route to the stack. A collision during pre-grasp also showed that the incoming path needs clearance.",
+  "Future": "We would compare two scan poses against one and test RANSAC cone or cylinder fits on closely spaced cups. For motion planning, we would measure joint travel and completion rate when increasing the current three attempts per cup or using RRT*. A broader test would include multiple cup shapes, colors, and stack locations."
+}

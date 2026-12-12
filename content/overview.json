@@ -1,0 +1,6 @@
+{
+  "Summary": "An autonomous robot that finds, picks up, and stacks upright and toppled cups using 3D vision and motion planning.",
+  "Scope": "A cup lying on its side adds a twist to tabletop cleanup. The robot has to find the open end, grip the thin wall, and turn the cup upright without knocking over its neighbors.",
+  "Approach": "We built a system that turns a single depth scan into a sequence of grasps. After each placement, the arm returns to scan the table and choose the next cup.",
+  "Goals": "Our original success targets were 80% for upright cups and 60% for toppled cups. Our stretch goals were 90% and 75%, respectively."
+}

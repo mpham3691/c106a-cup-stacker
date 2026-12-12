@@ -1,0 +1,5 @@
+{
+  "Planning": "We prioritize upright cups, then choose the cup closest to the stack. We check inverse kinematics for every target pose before moving. A reachable endpoint alone does not guarantee a clear path, so the planning scene also includes the table, walls, other cups, stack, and held cup.",
+  "Motion": "RRT-Connect plans transfers to the scan, pre-grasp, and above-stack poses. Straight Cartesian moves control the final approach, release, and retreat. For lifting and turning the mouth up, the planner can fall back to RRT.",
+  "Stacking": "For cup n, the target rim height starts at the table height plus one cup height h. Each additional nested cup raises the rim by the nesting pitch p. Using the full cup height each time would overestimate the release height."
+}

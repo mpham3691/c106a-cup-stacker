@@ -1,0 +1,9 @@
+{
+  "name": "c106a-cup-stacker",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --check src/site.js && node build.mjs"
+  },
+  "engines": {"node": ">=20"}
+}

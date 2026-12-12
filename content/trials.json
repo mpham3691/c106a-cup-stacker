@@ -1,0 +1,30 @@
+[
+  {
+    "configuration": "1 upright, 2 toppled",
+    "successful": 3,
+    "attempts": 4,
+    "failure": "Emergency stop during an RRT path",
+    "photo": "13.jpg"
+  },
+  {
+    "configuration": "6 upright, 0 toppled",
+    "successful": 3,
+    "attempts": 4,
+    "failure": "Upright cup classified as toppled",
+    "photo": "14.jpg"
+  },
+  {
+    "configuration": "3 upright, 1 toppled",
+    "successful": 3,
+    "attempts": 4,
+    "failure": "Cup missing from the point cloud detection",
+    "photo": "15.jpg"
+  },
+  {
+    "configuration": "2 upright, 2 toppled",
+    "successful": 2,
+    "attempts": 4,
+    "failure": "Collision with a toppled cup on approach",
+    "photo": "16.jpg"
+  }
+]

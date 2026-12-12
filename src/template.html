@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cup Stacker | UC Berkeley C106A</title>
+  <meta name="description" content="Autonomous cup stacking with depth perception and motion planning. Group 25, Fall 2026.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="#Overview" class="brand"><img src="favicon.svg" width="32" alt="">Cup Stacker</a>
+    <nav aria-label="Report sections">{{nav}}</nav>
+    <a class="btn slides" target="_blank" rel="noopener" href="slides.pdf">{{icon FileText}}Project slides</a>
+    <button class="menu" aria-label="Toggle navigation">{{icon Menu}}{{icon X}}</button>
+  </div>
+</header>
+<main>
+  <div id="Overview" class="hero">
+    <div class="wrap grid">
+      <div>
+        <div class="tag">UC Berkeley <b>/</b> EECS/ME C106A</div>
+        <h1>Cup Stacker<span>.</span></h1>
+        {{p Summary}}
+        <div class="buttons">
+          <a class="btn red" href="#trials">{{cta}}</a>
+          <a class="btn" href="#Results">{{icon ChartColumn}}See results</a>
+        </div>
+        <div class="meta">Fall 2026 <i></i> Group 25</div>
+      </div>
+      <img class="robot" src="arm.svg" alt="Illustration of a robot arm nesting red cups">
+    </div>
+  </div>
+  <section class="wrap grid scope">
+    <div><div class="tag">Project scope</div><h2>Tabletop cleanup</h2>
+      {{p Scope,Approach,Goals}}
+    </div>
+    <img src="cups.jpg" alt="Upright and toppled cups on the lab table">
+  </section>
+  <section id="Design">
+    <div class="wrap">
+      <div class="tag">System design</div><h2>From point cloud to grasp</h2>
+      <div class="tabs">{{tabs}}</div>
+      {{panels}}
+    </div>
+  </section>
+  <section class="wrap" id="Implementation">
+    <div class="tag">Implementation</div><h2>Planning each placement</h2>
+    <div class="grid top">
+      <div><h3>Target selection and motion</h3>{{p Planning,Motion}}</div>
+      <div><h3>Stack height</h3>
+        <div class="math">z = z<sub>table</sub> + h + (n − 1)p</div>
+        {{p Stacking}}
+      </div>
+    </div>
+    <div id="trials">
+      <h2>Hardware trials</h2>
+      <div class="photos">{{photos}}</div>
+      <div class="buttons">{{demos}}</div>
+    </div>
+  </section>
+  <section id="Results">
+    <div class="wrap">
+      <div class="tag">Results and robustness</div><h2>{{headline}}</h2>
+      {{p Testing,Protocol}}
+      <div class="table">{{rows}}</div>
+      {{p Interpretation,Limitations}}
+      <h2 class="more">What went wrong?</h2>
+      {{challenges}}
+    </div>
+  </section>
+  <section class="wrap" id="Team">
+    <div class="tag">Group 25</div><h2>Project team</h2>
+    <h3>{{team}}</h3>{{p Contributions,Acknowledgments}}
+  </section>
+</main>
+<footer>
+  <div class="wrap bar">UC Berkeley · Fall 2026
+    <a href="https://github.com/mpham3691/c106a-cup-stacker/tree/main/content">{{icon FileText}}Team files</a>
+  </div>
+</footer>
+<dialog class="light" aria-label="Project image">
+  <button aria-label="Close image">{{icon X}}</button>
+  <img alt="Enlarged project image">
+</dialog>
+</body>
+</html>
