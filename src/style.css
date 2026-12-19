@@ -94,3 +94,13 @@ aside{background:#eef4fa;padding:18px 22px;border-left:3px solid #35567e;line-he
   .demo h3{margin:6px 0}.demo p,.demo small{margin:4px 0}
 }
 @media print{header,.motion,footer,.jump{display:none}details>*{display:block}figure,.note,article,table{break-inside:avoid}section{padding:18px 0}}
+
+/* Keep the group portrait alongside the four full biographies. */
+#Team figure{align-self:start;margin-top:0}
+.members article:first-child{padding-top:0}
+.members article+article{padding-top:28px}
+.members p{margin-bottom:8px}
+@media(min-width:761px) and (min-height:600px){
+  #Team figure{position:sticky;top:104px}
+  #Team .diagram img{max-height:calc(100vh - 235px)}
+}
