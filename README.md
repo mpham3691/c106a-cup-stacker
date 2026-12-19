@@ -2,7 +2,7 @@
 
 Group 25 · Fall 2026
 
-This repository builds the public report from the project presentation and lab photos. The [original website](https://cup-stacker-berkeley-25.mossycuckoo8.chatgpt.site) is a separate deployment. Its team editor does not sync with this repository. Use GitHub for new edits.
+This repository builds the [public report](https://mpham3691.github.io/c106a-cup-stacker/) from a snapshot of the [team’s Google Site](https://sites.google.com/berkeley.edu/cup-stacker/home). Later Google Sites edits need to be copied separately. The [original website](https://cup-stacker-berkeley-25.mossycuckoo8.chatgpt.site) is a separate deployment. Its team editor does not sync with this repository. Use GitHub for new edits.
 
 ## Edit the report
 
@@ -11,14 +11,15 @@ Open a file below, click the pencil in GitHub, and propose your change on a new 
 | File | What to edit |
 | --- | --- |
 | [Overview](content/overview.json) | Summary, scope and goals |
-| [Design](content/design.json) | Architecture, perception and grasp scoring |
-| [Implementation](content/implementation.json) | Planning, motion and stack height |
-| [Trials](content/trials.json) | Counts, photo filenames and failures |
-| [Results](content/results.json) | Test protocol, interpretation, limitations and next steps |
-| [Team](content/team.json) | Names, individual contributions and acknowledgments |
-| [Videos](content/videos.json) | Replace the empty array with a JSON array of HTTPS demo links |
+| [Design](content/design.json) | Criteria, targets, trade-offs and performance |
+| [Implementation](content/implementation.json) | Hardware, perception, grasps, motion and stack height |
+| [Trials](content/trials.json) | RRT counts, Drive preview URLs, thumbnails and failures |
+| [Results](content/results.json) | Demo results, interpretation, limitations and next steps |
+| [Team](content/team.json) | Names, degrees, photo filenames and bios |
+| [Videos](content/videos.json) | YouTube IDs, titles and summaries for both robustness demos |
+| [Resources](content/resources.json) | Materials, code links and captions |
 
-Keep the JSON keys intact and put text inside double quotes. For example, the videos file accepts `["https://example.org/demo1", "https://example.org/demo2"]`. Use real links accessible to graders. The buttons appear automatically. The build calculates the headline and bars from trials. Update the interpretation manually if counts change.
+Keep JSON keys intact. For team photos, add the file to public/ and enter its filename in the photo field. Empty photos show initials and empty bios are hidden. Update results.json if trial counts change. Store figure and demo images in public/figures/.
 
 ## Preview and deploy
 
@@ -31,11 +32,4 @@ python -m http.server 8000 --directory dist
 
 Open http://localhost:8000. The template, CSS and interactions are in src. Original media and the slide deck are in public. Icons are from Lucide, see LUCIDE-LICENSE.
 
-For Cloudflare Pages, connect this repository, choose main as the production branch, leave the framework preset unset, run `npm run build` and publish `dist`. Enable branch previews for review. This requires a separate hosting connection. There are no deployment credentials in this repository.
-
-## Before submission
-
-- Add the functional demo links and check access in a signed-out browser.
-- Define exactly what counted as a successful run in Protocol.
-- Add each teammate’s responsibilities in Contributions.
-- Report orientation-specific outcomes only when individual cup records are available.
+Pushes to main run GitHub Actions and deploy dist/ to GitHub Pages after a successful build. Check the [deployment log](https://github.com/mpham3691/c106a-cup-stacker/actions) and test the public links when replacing videos.

@@ -1,5 +1,109 @@
 {
-  "Planning": "We prioritize upright cups, then choose the cup closest to the stack. We check inverse kinematics for every target pose before moving. A reachable endpoint alone does not guarantee a clear path, so the planning scene also includes the table, walls, other cups, stack, and held cup.",
-  "Motion": "RRT-Connect plans transfers to the scan, pre-grasp, and above-stack poses. Straight Cartesian moves control the final approach, release, and retreat. For lifting and turning the mouth up, the planner can fall back to RRT.",
-  "Stacking": "For cup n, the target rim height starts at the table height plus one cup height h. Each additional nested cup raises the rim by the nesting pitch p. Using the full cup height each time would overestimate the release height."
+  "hardware": "Our project relies on the base hardware for added reproducibility and scalability. We use the UR7e arm, the Robotiq HAND-E gripper, an Intel RealSense depth camera on the wrist with the 3D-printed mount, and red Solo cups (120 mm tall, 97.5 mm rim diameter).",
+  "software": "The camera_tf node publishes the fixed wrist-to-camera transform. The cup_perception node subscribes to the point cloud and publishes a CupArray message to the cups topic that includes the state, rim center, and axis for each cup. The stack_task node handles upright cups first and chooses the cup closest to the stack. It then chooses the grasp and calls MoveIt to plan IK and straight-line paths while checking collisions. The node also sends trajectories to the UR driver's action and toggles the gripper. We also use built-in nodes for the camera, the UR driver, MoveIt, and the Lab 5 node for the gripper.",
+  "map": "TF transforms every point from the point cloud into the base frame from the camera frame using forward kinematics. Then, the points are organized into a height map, dividing the frame into 3 mm × 3 mm cells with each cell storing the tallest point. Pixels more than 3 cm above the table are kept and placed into blobs, and blobs that are 15–200 cm² are kept as cups.",
+  "perception": [
+    [
+      "Upright",
+      "Round or tall blobs above a height of 108 mm are classified as upright. Fitting a circle to the rim provides an approximate center location, and the axis of the cup is straight up. As a safety check, if the confidence of the direction of the cup is less than 0.85, the cup is treated as upright."
+    ],
+    [
+      "Toppled",
+      "Long or low blobs are classified as toppled. Using Principal Component Analysis allows us to find the eigenvalues that match the spread of points from the height map. The eigenvector of the largest eigenvalue (greatest spread of points) is the axis of the toppled cup. Now that we know the axis of the toppled cup, we can find the opening by dividing the 12 cm long cup into 12 slices (1 cm per slice). The wider end is the opening. The axis of the toppled cup tilts up 8.1° and the farthest point in the blob (99th percentile) allows us to find the rim center using trigonometry."
+    ],
+    [
+      "Color Checks",
+      "An upright blob that is ≥50% red is re-fit as toppled and a toppled cup that is ≥50% white is re-fit as upright."
+    ]
+  ],
+  "grasp": "The robot grips the cups 28.8 mm below the rim, so the 20 mm finger pads stay below the lip for a tight grasp. For upright cups, 16 points are chosen around the rim with 2 different wrist orientations each and scored to prioritize clearance with other nearby cups as well as minimize reach of the robot arm. For toppled cups, there are only 2 candidates, making it a significantly harder problem, as the camera mount needs to face up while the gripper can only grab the left and right sides of the rim. For both cup orientations, candidates are ranked in order of score, and the UR7e chooses the first wrist target where all poses pass IK.",
+  "logic": [
+    [
+      "Order",
+      "All upright cups are stacked before toppled cups to maximize operability of the table space, and cups closest to the stack are done first to reduce the chance of collisions while moving cups to the stack."
+    ],
+    [
+      "Stack Height",
+      "The height of the stack is calculated using table height plus the first cup's height (120 mm) plus a pitch (6.5 mm) for every additional cup. The first cup is released 1 cm above the table, and the grippers descend 2 cm above the stack to release additional cups."
+    ],
+    [
+      "Stack Tracking",
+      "The position of the stack is taken from the median of 3 camera frames. The stack height is self-calibrated after each cup placement in the scan pose. If the measured height is different after two scans, the count of cups is corrected, allowing for removal of cups from the stack. If there is a stack present already at the start of the run, its count of cups is estimated from the measured height and compared with the height of other cups on the table to make sure it is indeed the stack."
+    ],
+    [
+      "Toppled Cups",
+      "These are picked from the side with the camera mount facing up and rotated mouth-up about the fingertips. The cup is then set upright at the original cup's position. The next scan picks the cup the same way it does for any other upright cup."
+    ]
+  ],
+  "sequence": [
+    "Launch the drivers, MoveIt and our three nodes.",
+    "The arm moves to the scan pose.",
+    "Perception detects the cups and the stack.",
+    "The task node chooses an upright cup first, prioritizing the cup closest to the stack.",
+    "It chooses a grasp and checks every pose with IK.",
+    "PTP moves above the cup. LIN lowers the gripper, the gripper closes, and LIN lifts the cup.",
+    "An upright cup is carried to the stack and released while a toppled cup is turned mouth-up and set down in place.",
+    "It returns to the scan pose and rescans.",
+    "It stops when the table is empty."
+  ],
+  "motion": [
+    [
+      "IK",
+      "The ROS 2 service compute_ik is run for every pose that requires a joint space move, with the previous pose given as the seed. The pose is only accepted if it keeps the same shape (same elbow side, limited base and shoulder turn)."
+    ],
+    [
+      "PTP",
+      "All joints move together in a straight line in joint space with smooth timing. The path is checked for collisions every 0.02 rad and is refused if anything is hit. The robot arm always takes the short way around."
+    ],
+    [
+      "LIN",
+      "This is more straightforward as it is a move in Cartesian space, so the compute_cartesian_path service is called for a straight line of the gripper in 5 mm steps. It is mainly used near the cup and for lift and lower."
+    ],
+    [
+      "Collision Scene",
+      "The table, walls, other cups, the stack, the gripper, camera, and the held cup are all part of the collision scene (see Durability). These are specified using either boxes or cylinders."
+    ]
+  ],
+  "poses": [
+    [
+      "0",
+      "Scan",
+      "PTP"
+    ],
+    [
+      "1",
+      "Pre-grasp",
+      "PTP"
+    ],
+    [
+      "2",
+      "Grasp",
+      "LIN"
+    ],
+    [
+      "3",
+      "Lift",
+      "LIN"
+    ],
+    [
+      "4",
+      "Mouth-up",
+      "LIN (or PTP)"
+    ],
+    [
+      "5",
+      "Above Stack",
+      "PTP"
+    ],
+    [
+      "6",
+      "Release",
+      "LIN"
+    ],
+    [
+      "7",
+      "Retreat",
+      "LIN"
+    ]
+  ]
 }

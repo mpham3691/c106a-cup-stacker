@@ -1,7 +1,61 @@
 {
-  "Architecture": "The RealSense camera streams a point cloud. Our perception node uses the camera transform to express each cup’s rim center and axis in the robot base frame. It publishes the poses on /cups. The stack task converts these into wrist targets, requests trajectories from MoveIt, and commands the arm and gripper.",
-  "Perception": "We build a height map from the point cloud. A tall, round cluster suggests an upright cup. A low, elongated cluster suggests a toppled cup, which we check for red pixels in HSV color space.",
-  "Orientation": "For a toppled cup, we center the points and compute their covariance. The eigenvector with the largest eigenvalue gives the long axis. Either direction along that axis is possible, so we compare widths along its length. The wider end is the mouth.",
-  "Grasp": "One gripper finger goes inside the cup and the other stays outside. We evaluate 16 positions around an upright rim and two for a toppled cup. We score each by its clearance from nearby cups and its distance from the robot base.",
-  "Scoring": "Score = min(clearance, 6 cm) − 0.1 × reach. Capping the clearance benefit keeps extra space beyond 6 cm from outweighing a shorter reach."
+  "criteria": [
+    [
+      "Detection",
+      "The UR7e detects every cup on the table and classifies each as upright or toppled. The stack location and height are identified for the drop grasp pose."
+    ],
+    [
+      "Grasping",
+      "The robot grasps a cup about 97.5 mm wide at the rim with a gripper that opens only 50 mm."
+    ],
+    [
+      "Stacking",
+      "The UR7e rights toppled cups on the table to be classified as upright on another scan. Each cup nests on the stack whose height grows with each cup."
+    ],
+    [
+      "Autonomy & Goals",
+      "The robot operates fully autonomously with no human help between cups. It performs robustly as cups move or are replaced as well as when the stack moves."
+    ]
+  ],
+  "targets": [
+    [
+      "Upright",
+      "≥ 80%",
+      "90%"
+    ],
+    [
+      "Toppled",
+      "60%",
+      "75%"
+    ]
+  ],
+  "chosen": "A RealSense camera attached to the wrist scans the table from a fixed pose. Perception turns the point cloud into each cup's rim center and axis. The task node then identifies the next cup, chooses a grasp pose for it, checks every pose with inverse kinematics (IK), and then moves. After each cup, the arm returns to the scan pose and looks again for any extra cups. Once all cups have been stacked, the program finishes.",
+  "tradeoffs": [
+    [
+      "Right-in-Place vs Right-to-Stack",
+      "Righting a toppled cup and setting it down after is slower, but it is more reliable as the cup is grasped as an upright cup when moved to the stack."
+    ],
+    [
+      "RRTConnect vs Fixed PTP/LIN Motion",
+      "We initially used rapidly exploring random trees (RRT) to plan our paths because RRTConnect is MoveIt's default and plans around the entire collision scene, but its paths are random and sometimes take the long route. Fixed point-to-point (PTP) and linear (LIN) motion is deterministic and repeatable, proving better for an open table. Following feedback from the head GSI after our presentation, we switched all RRT paths to fixed PTP/LIN motion."
+    ],
+    [
+      "Fixed Stack vs Stack Detection",
+      "A fixed stack with a simple cup counter is easier but not realistic. Following feedback from the head GSI after our presentation, we implemented stack detection to identify both the position of the stack and height that the robot should use. This also allows the robot to detect cups that are already in the stack, which was not possible before."
+    ]
+  ],
+  "impact": [
+    [
+      "Robustness",
+      "The UR7e rescans the table after every cup is stacked, giving it another chance to detect cups missed in the previous point cloud. It identifies all cups as upright or toppled, no matter if they were recently added or if some cups were removed. The code also stores the new stack position and height. IK is checked for every pose before moving to avoid stopping mid-move with a cup in the gripper."
+    ],
+    [
+      "Durability",
+      "Every move is collision-checked with a specified collision scene. This collision scene includes the table, walls, cups, stack, and held cup. Following feedback from the head GSI after our presentation, we also added the target cup to the collision scene for the move to the pre-grasp pose. The stock HAND-E and camera mount proved to be durable enough, with the grippers never dropping a held cup while moving in over 20 hours of testing."
+    ],
+    [
+      "Efficiency",
+      "The robot scans each cup once with three frames for the stack. Using right-in-place adds another pick-up for each toppled cup, with a toppled cup righted and placed upright. The robot then picks the upright cup and stacks it. We trade some speed for robustness."
+    ]
+  ]
 }

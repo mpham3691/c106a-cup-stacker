@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "s-OnFmbA20o",
+    "title": "Robustness demo 1",
+    "summary": "12 human disturbances, 7/7 cups stacked, no failures."
+  },
+  {
+    "id": "_gBhvwcZy3w",
+    "title": "Robustness demo 2",
+    "summary": "5 disturbances (table and stack moved, new cup color added), 4/4 cups stacked, no failures."
+  }
+]

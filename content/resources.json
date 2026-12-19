@@ -1,0 +1,47 @@
+{
+  "links": [
+    [
+      "Robot code on GitHub",
+      "https://github.com/PranavAmarnath/cup_stacker"
+    ],
+    [
+      "Project slides",
+      "https://docs.google.com/presentation/d/1UymGHU6UF_FMxSRdb2bYsESbTqO7CKoSvfn23xnhsCs/edit?usp=sharing"
+    ],
+    [
+      "Six additional demos",
+      "https://drive.google.com/drive/folders/1CbHTtx_GWhSw0G9BEBq3X90bAV3uNoKW?usp=drive_link"
+    ],
+    [
+      "UR7e datasheet",
+      "https://www.universal-robots.com/manuals/latest/en/datasheets/ur7e/"
+    ],
+    [
+      "HAND-E datasheet",
+      "https://robotiq.com/hubfs/Hand-E_Adaptive_Gripper_ProductSheet_EN_2024-11_WEB.pdf"
+    ],
+    [
+      "RealSense datasheet",
+      "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf"
+    ]
+  ],
+  "files": [
+    [
+      "src/cup_manipulation/launch/bringup.launch.py",
+      "Starts RealSense, MoveIt, perception and stack task nodes with args"
+    ],
+    [
+      "src/cup_manipulation/config/params.yaml",
+      "Holds all of the node parameters"
+    ]
+  ],
+  "figures": [
+    "System Overview",
+    "ROS 2 Nodes and Topics Tree",
+    "Perception Flowchart",
+    "Principal Component Analysis on Toppled Cup",
+    "Rim Center of Toppled Cup",
+    "Wall-Pinch Grasp Geometry",
+    "Task Logic Flowchart"
+  ]
+}

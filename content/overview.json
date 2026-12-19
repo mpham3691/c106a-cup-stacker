@@ -1,6 +1,7 @@
 {
-  "Summary": "An autonomous robot that finds, picks up, and stacks upright and toppled cups using 3D vision and motion planning.",
-  "Scope": "A cup lying on its side adds a twist to tabletop cleanup. The robot has to find the open end, grip the thin wall, and turn the cup upright without knocking over its neighbors.",
-  "Approach": "We built a system that turns a single depth scan into a sequence of grasps. After each placement, the arm returns to scan the table and choose the next cup.",
-  "Goals": "Our original success targets were 80% for upright cups and 60% for toppled cups. Our stretch goals were 90% and 75%, respectively."
+  "Summary": "A UR7e that finds scattered cups and stacks them.",
+  "problem": "Collecting and organizing cups individually is repetitive and tedious. While upright cups are easy to pick up, cups that are toppled are a harder problem because of the limited grasp pose possibilities. A robotic system can automate cup detection, collection, and stacking to make cleanup more efficient.",
+  "goal": "The robot should be able to clear scattered cups on a table, whether they are upright or toppled, and nest all of them in a single stack on the side of the table.",
+  "challenge": "Cup detection needs point cloud calibration and fine-tuning with the right conditions (HSV color checks for red on toppled cups and white on upright cups). The cups need to be grabbed by the rim because the HAND-E gripper has a 50 mm stroke, smaller than the diameter of either end of the cup. Righting toppled cups allows only two grasp poses, on the left or right of the cup, both with the camera mount facing up. The stack’s growing height and potential collisions also complicate joint trajectory planning.",
+  "applications": "Picking up and stacking cups can be generalized to robots that handle dishes, cleanup robots, and even warehouse robots that nest boxes together."
 }

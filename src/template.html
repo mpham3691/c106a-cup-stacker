@@ -25,67 +25,79 @@
       <div>
         <div class="tag">UC Berkeley <b>/</b> EECS/ME C106A</div>
         <h1>Cup Stacker<span>.</span></h1>
-        {{p Summary}}
+        {{Summary}}
         <div class="buttons">
-          <a class="btn red" href="#trials">{{cta}}</a>
+          <a class="btn red" href="#Demos">{{icon Play}}Watch demos</a>
           <a class="btn" href="#Results">{{icon ChartColumn}}See results</a>
         </div>
-        <div class="meta">Fall 2026 <i></i> Group 25</div>
+        <div class="byline">{{authors}}</div><div class="meta">Fall 2026 <i></i> Group 25</div>
       </div>
       {{animation}}
     </div>
   </div>
-  <section class="wrap grid scope">
-    <div><div class="tag">Project scope</div><h2>Tabletop cleanup</h2>
-      {{p Scope,Approach,Goals}}
-    </div>
-    <img src="cups.jpg" alt="Upright and toppled cups on the lab table">
+  <section class="wrap" id="Demos">
+    <div class="tag">Robustness demos</div>
+    <h2>Stacking through disturbances</h2>
+    <div class="duo demos">{{demos}}</div>
   </section>
-  <section id="Design">
-    <div class="wrap">
-      <div class="tag">System design</div><h2>From point cloud to grasp</h2>
-      <div class="tabs">{{tabs}}</div>
-      {{panels}}
+  <section class="shade"><div class="wrap">
+    <div class="tag">Introduction</div><h2>Clearing a table of scattered cups</h2>
+    <div class="duo">
+      <div><h3>The problem</h3>{{problem}}<h3>End goal</h3>{{goal}}</div>
+      <div><h3>Why it’s challenging</h3>{{challenge}}<h3>Real-world applications</h3>{{applications}}</div>
     </div>
-  </section>
-  <section class="wrap" id="Implementation">
-    <div class="tag">Implementation</div><h2>Planning each placement</h2>
-    <div class="grid top">
-      <div><h3>Target selection and motion</h3>{{p Planning,Motion}}</div>
-      <div><h3>Stack height</h3>
-        <div class="math">z = z<sub>table</sub> + h + (n − 1)p</div>
-        {{p Stacking}}
-      </div>
+  </div></section>
+  <section class="wrap" id="Design">
+    <div class="tag">Design</div><h2>From a scan to a stack</h2>
+    {{chosen}}{{fig 1}}
+    <div class="duo segment"><div><h3>Design criteria</h3>{{criteria}}</div>
+      <div><h3>Proposed success rates</h3>{{targets}}<img class="bench" src="cups.jpg" alt="Upright and toppled cups on our lab table" loading="lazy"></div>
     </div>
-    <div id="trials">
-      <h2>Hardware trials</h2>
-      <div class="photos">{{photos}}</div>
-      <div class="buttons">{{demos}}</div>
+    <div class="duo segment"><div><h3>Design choices and trade-offs</h3>{{tradeoffs}}</div>
+      <div><h3>Impact on performance</h3>{{impact}}</div>
     </div>
   </section>
-  <section id="Results">
-    <div class="wrap">
-      <div class="tag">Results and robustness</div><h2>{{headline}}</h2>
-      {{p Testing,Protocol}}
-      <div class="table">{{rows}}</div>
-      {{p Interpretation,Limitations}}
-      <h2 class="more">What went wrong?</h2>
-      {{challenges}}
+  <section class="shade" id="Implementation"><div class="wrap">
+    <div class="tag">Implementation</div><h2>How the system works</h2>
+    <div class="jump"><a href="#Hardware">Hardware &amp; ROS 2</a><a href="#Perception">Perception</a><a href="#Grasp">Grasp selection</a><a href="#Logic">Task logic</a><a href="#Motion">Motion planning</a></div>
+    <div id="Hardware" class="duo"><div><h3>Hardware</h3>{{hardware}}</div><div><h3>Software overview</h3>{{software}}</div></div>
+    {{fig 2}}
+    <div id="Perception" class="segment">
+      <div class="duo center"><div><h3>Perception</h3>{{map}}{{perception}}</div>{{fig 3}}</div>
+      <div class="duo center">{{fig 4}}{{fig 5}}</div>
     </div>
+    <div id="Grasp" class="duo center segment"><div><h3>Grasp selection</h3>{{grasp}}</div>{{fig 6}}</div>
+    <div id="Logic" class="segment">
+      <h3>Task logic</h3><div class="duo logic">{{logic}}</div>
+      <div class="math">z = z<sub>table</sub> + 120 mm + (n − 1) × 6.5 mm</div>
+      <div class="duo center"><div><h3>One complete cycle</h3>{{steps}}</div>{{fig 7}}</div>
+    </div>
+    <div id="Motion" class="duo segment"><div><h3>Motion planning</h3>{{motion}}</div>
+      <div><h3>Pose sequence</h3>{{poses}}</div></div>
+  </div></section>
+  <section class="wrap" id="Results">
+    <div id="trials" class="tag">Results · Original RRT trials</div><h2>{{headline}}</h2>
+    <p>Each layout was tested four times. The videos show the original RRT runs. The bars show the share of successful runs, with the observed failure mode below.</p>
+    <div class="runs">{{trials}}</div>
+    <div class="segment"><h3>After the switch to PTP/LIN</h3>{{outcome}}<a class="inline" href="#Demos">Watch both robustness demos</a></div>
+    <div class="segment" id="Conclusion"><div class="tag">Conclusion</div><h2>How well we met the criteria</h2>
+      <aside>The RRT rates measure complete runs. Mixed layouts included both upright and toppled cups, so their success rate does not isolate individual toppled grasps. The later demos counted cups stacked under disturbance.</aside>
+      <div class="duo logic">{{assessment}}</div>
+    </div>
+    <div class="segment"><h3>Challenges and fixes</h3>{{challenges}}</div>
+    <div class="duo segment"><div><h3>Current limitations</h3>{{limits}}</div><div><h3>Further research</h3>{{future}}</div></div>
   </section>
-  <section class="wrap" id="Team">
+  <section id="Team" class="shade"><div class="wrap">
     <div class="tag">Group 25</div><h2>Project team</h2>
-    <div class="profiles">{{team}}</div>{{p Contributions,Acknowledgments}}
+    <div class="duo">{{fig 8}}<div class="members">{{members}}</div></div>
+  </div></section>
+  <section id="Resources" class="wrap">
+    <div class="tag">Resources</div><h2>Additional materials</h2>
+    <div class="resources">{{links}}</div>
+    <div class="files">{{files}}</div>
   </section>
 </main>
-<footer>
-  <div class="wrap bar">UC Berkeley · Fall 2026
-    <a href="https://github.com/mpham3691/c106a-cup-stacker/tree/main/content">{{icon FileText}}Team files</a>
-  </div>
-</footer>
-<dialog class="light" aria-label="Project image">
-  <button aria-label="Close image">{{icon X}}</button>
-  <img alt="Enlarged project image">
-</dialog>
+<footer><div class="wrap bar">UC Berkeley · Fall 2026<a href="https://github.com/mpham3691/c106a-cup-stacker/tree/main/content">{{icon FileText}}Team files</a></div></footer>
+<dialog class="light" aria-label="Project image"><button aria-label="Close image">{{icon X}}</button><img alt="Enlarged project image"></dialog>
 </body>
 </html>

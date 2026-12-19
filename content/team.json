@@ -2,25 +2,28 @@
   "Members": [
     {
       "name": "Pranav Amarnath",
-      "photo": "",
-      "bio": ""
+      "degree": "MechE, Senior",
+      "bio": "Hi! I'm Pranav, and my interests include watching sports like basketball and football (Warriors and 49ers). I am interested in the mechanical design and manufacturing of robots, having done marine robotics research at TAFLab for 2.5 years. My contributions to this project included writing the stacking and grasping algorithms and testing the robot on different cup configurations in the lab. Through these tests, I identified calibration issues and improved the robot's perception in classifying upright and toppled cups. I modified the planning algorithm to use PTP/LIN instead of RRT. I also made many of the slides and built the original Google Site.",
+      "photo": ""
     },
     {
       "name": "Kianna Cheng",
-      "photo": "",
-      "bio": ""
+      "degree": "EECS, Senior",
+      "bio": "",
+      "photo": ""
     },
     {
       "name": "Minh Pham",
-      "photo": "",
-      "bio": ""
+      "degree": "MechE, Senior",
+      "bio": "",
+      "photo": ""
     },
     {
       "name": "Sanjay Thornton",
-      "photo": "",
-      "bio": ""
+      "degree": "EECS, Senior",
+      "bio": "",
+      "photo": ""
     }
   ],
-  "Contributions": "",
-  "Acknowledgments": ""
+  "caption": "From left to right — Pranav, Sanjay, Minh, Kianna."
 }

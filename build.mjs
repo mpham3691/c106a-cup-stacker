@@ -4,62 +4,66 @@ import assert from 'node:assert/strict'
 const read = path => readFileSync(path, 'utf8')
 const data = name => JSON.parse(read('content/' + name + '.json'))
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const fields = Object.assign({}, ...['overview','design','implementation','results','team'].map(data))
-const trials = data('trials')
-const videos = data('videos')
-for (const url of videos) assert.equal(new URL(url).protocol, 'https:')
-for (const row of trials) {
-  assert(Number.isInteger(row.successful) && Number.isInteger(row.attempts))
-  assert(row.successful >= 0 && row.successful <= row.attempts && row.attempts > 0)
-  assert(/^[\w.-]+$/.test(row.photo) && existsSync('public/' + row.photo))
+const o=data('overview'), d=data('design'), i=data('implementation'), r=data('results')
+const team=data('team'), resources=data('resources'), trials=data('trials'), videos=data('videos')
+const nav=['Overview','Demos','Design','Implementation','Results','Team','Resources']
+const icon = name => read('public/'+name+'.svg')
+const safe = url => {
+  assert.equal(new URL(url).protocol,'https:')
+  return escape(url)
 }
-const wins = trials.reduce((sum,t) => sum + t.successful,0)
-const runs = trials.reduce((sum,t) => sum + t.attempts,0)
-assert(runs > 0)
-const pct = t => Math.round(t.successful / t.attempts * 100)
-const nav = ['Overview','Design','Implementation','Results','Team']
-const tabs = [
-  ['Architecture','nodes.jpg',['Architecture']],
-  ['Perception','pca.jpg',['Perception','Orientation']],
-  ['Grasp geometry','grasp.jpg',['Grasp','Scoring']]
-]
-const p = (...keys) => keys.map(k => {
-  assert.equal(typeof fields[k],'string','Missing field ' + k)
-  return fields[k] ? '<p>' + escape(fields[k]) + '</p>' : ''
-}).join('\n')
-const blocks = {
-  nav: nav.map(k => '<a href="#'+k+'">'+k+'</a>').join('\n'),
-  animation: read('src/arm.html'),
-  team: fields.Members.map(({name,photo,bio}) => {
-    const initials = name.split(/\s+/).map(part => part[0]).join('')
-    if (photo) assert(/^[\w.-]+$/.test(photo) && existsSync('public/'+photo), 'Check photo for '+name)
-    const portrait = photo
-      ? '<img loading="lazy" alt="" src="'+escape(photo)+'">'
-      : '<div class="initials" aria-label="Profile photo placeholder">'+escape(initials)+'</div>'
-    return '<article>'+portrait+'<h3>'+escape(name)+'</h3><p>'+
-      escape(bio || 'Add a short bio and project role.')+'</p></article>'
-  }).join('\n'),
-  cta: videos.length ? read('public/Play.svg')+'View demos' : read('public/Images.svg')+'View trials',
-  tabs: tabs.map(([title],i) => '<button aria-controls="design-'+i+'">'+title+'</button>').join('\n'),
-  panels: tabs.map(([title,image,keys],i) =>
-    '<div class="grid" id="design-'+i+'"><div>'+p(...keys)+'</div>'+
-    '<button class="diagram"><img src="'+image+'" alt="'+title+' diagram">'+read('public/Expand.svg')+'</button></div>'
-  ).join('\n'),
-  photos: trials.map(t => '<button><img loading="lazy" src="'+t.photo+'" alt="Enlarge trial photo">'+escape(t.configuration)+'</button>').join('\n'),
-  demos: videos.map((url,i) => '<a class="btn red" target="_blank" rel="noreferrer" href="'+escape(url)+'">'+read('public/Play.svg')+'Watch demo '+(i+1)+'</a>').join('\n'),
-  headline: wins+' of '+runs+' successful runs',
-  rows: trials.map(t =>
-    '<div class="row"><strong>'+escape(t.configuration)+'</strong>'+
-    '<div class="track"><div style="width:'+pct(t)+'%"></div></div>'+
-    '<strong>'+t.successful+'/'+t.attempts+' · '+pct(t)+'%</strong><div>'+escape(t.failure)+'</div></div>'
-  ).join('\n'),
-  challenges: ['Detection','Reorientation','Collisions','Future'].map((k,i) =>
-    '<details'+(i===0?' open':'')+'><summary>'+(k==='Future'?'Next steps':k)+'</summary>'+p(k)+'</details>'
-  ).join('\n')
+const link = (label,url) => '<a target="_blank" rel="noopener" href="'+safe(url)+'">'+escape(label)+'</a>'
+const p = text => '<p>'+escape(text).replace(/\b(camera_tf|cup_perception|stack_task|CupArray|compute_ik|compute_cartesian_path|base_link|z_offset)\b/g,'<code>$1</code>')+'</p>'
+const list = (items,tag='ul') => '<'+tag+'>'+items.map(item=>'<li>'+escape(item)+'</li>').join('')+'</'+tag+'>'
+const notes = items => items.map(([label,text])=>'<div class="note"><h4>'+escape(label)+'</h4>'+p(text)+'</div>').join('')
+const fold = items => items.map(([title,text])=>'<details><summary>'+escape(title)+'</summary>'+p(text)+'</details>').join('')
+function figure(n) {
+  const caption=escape(n===8 ? team.caption : resources.figures[n-1])
+  const path=n===8?'team.jpg':n+'.png'
+  return '<figure><button class="diagram" aria-label="Enlarge '+caption+'"><img loading="lazy" src="figures/'+path+'" alt="'+caption+'">'+icon('Expand')+'</button><figcaption>'+caption+'</figcaption></figure>'
+}
+function table(head,rows) {
+  const row=(cells,tag)=>'<tr>'+cells.map(cell=>'<'+tag+'>'+escape(cell)+'</'+tag+'>').join('')+'</tr>'
+  return '<table><thead>'+row(head,'th')+'</thead><tbody>'+rows.map(c=>row(c,'td')).join('')+'</tbody></table>'
+}
+function player(title,image,url,external,provider) {
+  return '<div class="player"><button class="play" data-url="'+safe(url)+'" aria-label="Play '+escape(title)+'"><img src="'+escape(image)+'" alt="" loading="lazy"><b>'+icon('Play')+'</b></button></div>'+
+    '<div class="backup">'+link('Open in '+provider,external)+'</div>'
+}
+const wins=trials.reduce((n,t)=>n+t.successful,0), runs=trials.reduce((n,t)=>n+t.attempts,0)
+const blocks={
+  nav:nav.map(k=>'<a href="#'+k+'">'+k+'</a>').join(''),
+  animation:read('src/arm.html'), Summary:p(o.Summary), authors:team.Members.map(m=>escape(m.name)).join(' · '),
+  demos:videos.map(({title,id,summary},idx)=>{
+    assert(/^[\w-]{11}$/.test(id))
+    const video=player(title,'figures/demo'+(idx+1)+'.jpg','https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0','https://youtu.be/'+id,'YouTube')
+    return '<article class="demo"><div>'+video+'</div><div><small>PTP/LIN · 4× speed</small><h3>'+escape(title)+'</h3>'+p(summary)+'</div></article>'
+  }).join(''),
+  problem:p(o.problem),goal:p(o.goal),challenge:p(o.challenge),applications:p(o.applications),
+  criteria:notes(d.criteria),targets:table(['Cup pose','Baseline','Stretch'],d.targets),
+  chosen:p(d.chosen),tradeoffs:notes(d.tradeoffs),impact:notes(d.impact),
+  hardware:p(i.hardware),software:p(i.software),map:p(i.map),perception:notes(i.perception),
+  grasp:p(i.grasp),logic:notes(i.logic),steps:list(i.sequence,'ol'),motion:notes(i.motion),
+  poses:table(['Step','Pose','Motion'],i.poses),outcome:p(r.demos),
+  headline:wins+' of '+runs+' successful runs',
+  trials:trials.map(t=>{
+    assert(Number.isInteger(t.successful)&&Number.isInteger(t.attempts)&&t.attempts>0&&t.successful>=0&&t.successful<=t.attempts)
+    const pct=Math.round(t.successful/t.attempts*100)
+    const clip=player(t.configuration,t.photo,t.video,t.video.replace('/preview','/view'),'Drive')
+    return '<article><h4>'+escape(t.configuration)+'</h4>'+clip+'<strong>'+t.successful+' of '+t.attempts+' runs · '+pct+'%</strong><div class="track"><div style="width:'+pct+'%"></div></div>'+p(t.failure)+'</article>'
+  }).join(''),
+  assessment:notes(r.criteria),challenges:fold(r.challenges),limits:list(r.limits),future:list(r.future),
+  members:team.Members.map(({name,degree,bio,photo})=>{
+    const initials=name.split(/\s+/).map(w=>w[0]).join('')
+    const avatar=photo?'<img src="'+escape(photo)+'" alt="">':escape(initials)
+    return '<article><div class="member"><div class="avatar">'+avatar+'</div><div><h4>'+escape(name)+'</h4>'+escape(degree)+'</div></div>'+(bio?p(bio):'')+'</article>'
+  }).join(''),
+  links:resources.links.map(([title,url])=>link(title,url)).join(''),
+  files:resources.files.map(([path,info])=>'<div>'+link(path,resources.links[0][1]+'/blob/main/'+path)+p(info)+'</div>').join('')
 }
 const html = read('src/template.html').replace(/{{([\w ,]+)}}/g, (_,key) => {
   if (key.startsWith('icon ')) return read('public/'+key.slice(5)+'.svg')
-  if (key.startsWith('p ')) return p(...key.slice(2).split(','))
+  if (key.startsWith('fig ')) return figure(Number(key.slice(4)))
   assert(Object.hasOwn(blocks,key), 'Unknown block '+key)
   return blocks[key]
 })

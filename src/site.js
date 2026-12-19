@@ -27,17 +27,6 @@ function highlightSection() {
 window.addEventListener('scroll', highlightSection, {passive:true})
 window.addEventListener('load', highlightSection)
 
-const tabs = document.querySelectorAll('.tabs button')
-function selectTab(tab) {
-  for (const button of tabs) {
-    const active = button === tab
-    button.classList.toggle('chosen', active)
-    button.setAttribute('aria-pressed', String(active))
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !active
-  }
-}
-tabs.forEach(button => button.onclick = () => selectTab(button))
-selectTab(tabs[0])
 
 const modal = document.querySelector('dialog')
 const enlarged = modal.querySelector('img')
@@ -51,3 +40,17 @@ document.querySelectorAll('.diagram, .photos button').forEach(button => {
 })
 modal.querySelector('button').onclick = () => modal.close()
 modal.onclick = event => { if (event.target === modal) modal.close() }
+
+document.querySelectorAll('.play').forEach(button => {
+  button.addEventListener('click', () => {
+    const frame = document.createElement('iframe')
+    frame.title = button.getAttribute('aria-label')
+    frame.allow = 'autoplay; fullscreen; picture-in-picture'
+    frame.allowFullscreen = true
+    frame.src = button.dataset.url
+    button.replaceWith(frame)
+    frame.focus()
+  })
+})
+modal.addEventListener('close',()=>modal.classList.remove('zoom'))
+enlarged.addEventListener('click',()=>modal.classList.toggle('zoom'))

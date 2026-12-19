@@ -8,10 +8,11 @@ const poses = [
   [5.15,100,262,0,14], [6.15,232,275,-82,14],
   [6.85,270,380,-82,14], [7.35,327,388,-82,14],
   [7.6,327,388,-82,5], [8.45,327,255,-82,5],
-  [9.35,287,214,0,5], [10.6,100,205,0,5],
-  [11.45,100,316,0,5], [11.7,100,316,0,14],
-  [12.3,100,235,0,14], [13.25,237,259,0,14],
-  [14,237,259,0,14]
+  [9.35,358,255,0,5], [10,358,344,0,5], [10.2,358,344,0,14],
+  [10.55,358,269,0,14], [11,237,230,0,14], [11.45,237,230,0,14], [12,358,259,0,14],
+  [12.6,358,344,0,14], [12.85,358,344,0,5], [13.6,358,205,0,5],
+  [14.95,100,205,0,5], [15.8,100,316,0,5], [16,100,316,0,14],
+  [16.6,100,235,0,14], [17.35,237,259,0,14], [18,237,259,0,14]
 ]
 const byId = id => document.getElementById(id)
 const transform = (id,value) => byId(id).setAttribute('transform',value)
@@ -43,23 +44,23 @@ function draw(t) {
   transform('inside',`translate(${14-gap} 0)`)
   transform('outside',wrist+` translate(${gap-14} 0)`)
 
-  const reset = t>=13.55
-  const opacity = ease(Math.min(1,Math.abs(t-13.55)/.38))
+  const reset = t>=17.6
+  const opacity = ease(Math.min(1,Math.abs(t-17.6)/.38))
   byId('middle-lip').style.opacity = t > 4.35 && !reset ? opacity : 0
   function cup(id,pick,drop) {
-    const [cx,cy,rotation] = poseAt(reset ? pick : Math.max(pick,Math.min(drop,t)))
+    const [cx,cy,rotation] = poseAt(id==="fallen" && t>=10 && t<=12.85 ? 10 : reset ? pick : Math.max(pick,Math.min(drop,t)))
     transform(id,`translate(${cx} ${cy}) rotate(${rotation})`)
     byId(id).style.opacity = opacity
     byId(id+'-shadow').style.opacity = opacity*(reset ? 1 : Math.max(0,Math.min(1,1-(t-pick)*2)))
   }
   cup('standing',1.55,4.35)
-  cup('fallen',7.6,11.45)
+  cup('fallen',7.6,15.8)
 }
 const motionButton = document.querySelector('.motion')
 let paused = matchMedia('(prefers-reduced-motion: reduce)').matches
 let elapsed = 0, previous, frame
 function animate(now) {
-  if (previous !== undefined) elapsed = (elapsed + (now-previous)/1000)%14
+  if (previous !== undefined) elapsed = (elapsed + (now-previous)/1000)%18
   previous = now
   draw(elapsed)
   frame = requestAnimationFrame(animate)

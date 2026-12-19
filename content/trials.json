@@ -3,28 +3,32 @@
     "configuration": "1 upright, 2 toppled",
     "successful": 3,
     "attempts": 4,
-    "failure": "Emergency stop during an RRT path",
-    "photo": "13.jpg"
+    "failure": "E-stop due to poor RRT path",
+    "photo": "13.jpg",
+    "video": "https://drive.google.com/file/d/1W8TPHUkmXW2NbtcGrG172rqeGCdtpE1y/preview"
   },
   {
     "configuration": "6 upright, 0 toppled",
     "successful": 3,
     "attempts": 4,
-    "failure": "Upright cup classified as toppled",
-    "photo": "14.jpg"
+    "failure": "Point cloud detected toppled rather than upright",
+    "photo": "14.jpg",
+    "video": "https://drive.google.com/file/d/1cKH9F7tS-je6A0mmzG85m4NCdLxVOPOs/preview"
   },
   {
     "configuration": "3 upright, 1 toppled",
     "successful": 3,
     "attempts": 4,
-    "failure": "Cup missing from the point cloud detection",
-    "photo": "15.jpg"
+    "failure": "Point cloud failed to detect a cup",
+    "photo": "15.jpg",
+    "video": "https://drive.google.com/file/d/1oQ9hGrdUMBcAKTZ56rKHq42F0CMwu7nA/preview"
   },
   {
     "configuration": "2 upright, 2 toppled",
     "successful": 2,
     "attempts": 4,
-    "failure": "Collision with a toppled cup on approach",
-    "photo": "16.jpg"
+    "failure": "Crashed into toppled cup while going to pre-grasp pose",
+    "photo": "16.jpg",
+    "video": "https://drive.google.com/file/d/1zhaXfoiEsyR9EiIKSfkPZrszPBTJc35e/preview"
   }
 ]
