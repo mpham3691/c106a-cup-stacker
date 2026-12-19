@@ -53,7 +53,7 @@ const blocks={
     return '<article><h4>'+escape(t.configuration)+'</h4>'+clip+'<strong>'+t.successful+' of '+t.attempts+' runs · '+pct+'%</strong><div class="track"><div style="width:'+pct+'%"></div></div>'+p(t.failure)+'</article>'
   }).join(''),
   assessment:notes(r.criteria),challenges:fold(r.challenges),limits:list(r.limits),future:list(r.future),
-  members:team.Members.map(({name,degree,bio,photo})=>{
+  members:team.Members.slice().sort((a,b)=>a.photoPosition-b.photoPosition).map(({name,degree,bio,photo})=>{
     const initials=name.split(/\s+/).map(w=>w[0]).join('')
     const avatar=photo?'<img src="'+escape(photo)+'" alt="">':escape(initials)
     return '<article><div class="member"><div class="avatar">'+avatar+'</div><div><h4>'+escape(name)+'</h4>'+escape(degree)+'</div></div>'+(bio?p(bio):'')+'</article>'

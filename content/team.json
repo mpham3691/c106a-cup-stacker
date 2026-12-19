@@ -4,25 +4,29 @@
       "name": "Pranav Amarnath",
       "degree": "MechE, Senior",
       "bio": "Hi! I'm Pranav, and my interests include watching sports like basketball and football (Warriors and 49ers). I am interested in the mechanical design and manufacturing of robots, having done marine robotics research at TAFLab for 2.5 years.\n\nMy contributions to this project included writing the stacking and grasping algorithms and testing the robot on different cup configurations in the lab. Through these tests, I identified calibration issues and improved the robot's perception in classifying upright and toppled cups. I modified the planning algorithm to use PTP/LIN instead of RRT. I also made many of the slides and built the original Google Site.",
-      "photo": ""
+      "photo": "",
+      "photoPosition": 1
     },
     {
       "name": "Kianna Cheng",
       "degree": "EECS, Senior",
       "bio": "Hi, I'm Kianna, and I'm interested in robotics and the process of designing technology.\n\nI contributed to this project by recording videos to document its performance, working on the slides for our presentation and website, and helping test the robot in lab. I also assisted with testing different cup configurations and observing how the robot performed during grasping and stacking tasks.",
-      "photo": ""
+      "photo": "",
+      "photoPosition": 4
     },
     {
       "name": "Minh Pham",
       "degree": "MechE, Senior",
       "bio": "Hi, I'm Minh, a senior studying Mechanical Engineering at Berkeley and my interests involve mechatronics design and robotics! I am interested in cooking, gyming, and volleyball.\n\nI contributed to this project by helping test the robot in lab, working on the slides, and also with the website. The project was an interesting jump into the world of robotics and it is exciting to see what the future holds as technology improves and gets developed.",
-      "photo": ""
+      "photo": "",
+      "photoPosition": 3
     },
     {
       "name": "Sanjay Thornton",
       "degree": "EECS, Senior",
       "bio": "Hi! I'm Sanjay, and I'm a senior interested in robotic electronics systems and autonomy. I'm a current senior studying Electrical Engineering and Computer Science and serve as the electronics sub-team lead at Underwater Robotics at Berkeley, where we design custom PCBs and build our own power distribution and sensing systems.\n\nOn this project, I helped test numerous cup configurations, identify path planning issues, optimize parameters, and improve the point cloud and cup detection algorithms.",
-      "photo": ""
+      "photo": "",
+      "photoPosition": 2
     }
   ],
   "caption": "From left to right — Pranav, Sanjay, Minh, Kianna."
