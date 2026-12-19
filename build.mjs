@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, cpSync, mkdirSync, existsSync, rmSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
@@ -76,5 +77,6 @@ mkdirSync('dist')
 cpSync('public','dist',{recursive:true})
 for (const file of ['site.js','style.css']) cpSync('src/'+file,'dist/'+file)
 cpSync('LUCIDE-LICENSE','dist/LUCIDE-LICENSE.txt')
-writeFileSync('dist/index.html',html)
+const cssVersion = createHash('sha256').update(read('src/style.css')).digest('hex').slice(0,12)
+writeFileSync('dist/index.html',html.replace('href="style.css"','href="style.css?v='+cssVersion+'"'))
 console.log('Built dist/index.html with '+runs+' runs and '+videos.length+' videos.')
